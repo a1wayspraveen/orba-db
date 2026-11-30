@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 
 project(ORBA_DB
     VERSION 0.1.0
@@ -15,10 +15,7 @@ add_executable(orba
     src/core/error.cpp
     src/core/config.cpp
     src/core/engine.cpp
-)
-
-target_include_directories(orba PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
+    src/storage/page.cpp
 )
 
 add_executable(orba_result_test
@@ -39,11 +36,17 @@ add_executable(orba_engine_test
     src/core/error.cpp
 )
 
+add_executable(orba_page_test
+    tests/storage/page_test.cpp
+    src/storage/page.cpp
+)
+
 foreach(target
     orba
     orba_result_test
     orba_config_test
     orba_engine_test
+    orba_page_test
 )
     target_include_directories(${target} PRIVATE
         ${PROJECT_SOURCE_DIR}/include
@@ -61,3 +64,4 @@ enable_testing()
 add_test(NAME ResultTest COMMAND orba_result_test)
 add_test(NAME ConfigTest COMMAND orba_config_test)
 add_test(NAME EngineTest COMMAND orba_engine_test)
+add_test(NAME PageTest COMMAND orba_page_test)
