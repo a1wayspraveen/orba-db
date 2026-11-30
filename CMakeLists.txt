@@ -14,6 +14,7 @@ add_executable(orba
     src/main.cpp
     src/core/error.cpp
     src/core/config.cpp
+    src/core/engine.cpp
 )
 
 target_include_directories(orba PRIVATE
@@ -25,27 +26,38 @@ add_executable(orba_result_test
     src/core/error.cpp
 )
 
-target_include_directories(orba_result_test PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
-)
-
 add_executable(orba_config_test
     tests/core/config_test.cpp
     src/core/config.cpp
     src/core/error.cpp
 )
 
-target_include_directories(orba_config_test PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
+add_executable(orba_engine_test
+    tests/core/engine_test.cpp
+    src/core/engine.cpp
+    src/core/config.cpp
+    src/core/error.cpp
 )
 
-if(MSVC)
-    add_compile_options(/W4 /WX)
-else()
-    add_compile_options(-Wall -Wextra -Wpedantic)
-endif()
+foreach(target
+    orba
+    orba_result_test
+    orba_config_test
+    orba_engine_test
+)
+    target_include_directories(${target} PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+    )
+
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /WX)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endforeach()
 
 enable_testing()
 
 add_test(NAME ResultTest COMMAND orba_result_test)
 add_test(NAME ConfigTest COMMAND orba_config_test)
+add_test(NAME EngineTest COMMAND orba_engine_test)
