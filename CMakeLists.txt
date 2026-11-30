@@ -16,6 +16,7 @@ add_executable(orba
     src/core/config.cpp
     src/core/engine.cpp
     src/storage/page.cpp
+    src/storage/database_file.cpp
 )
 
 add_executable(orba_result_test
@@ -41,12 +42,20 @@ add_executable(orba_page_test
     src/storage/page.cpp
 )
 
+add_executable(orba_database_file_test
+    tests/storage/database_file_test.cpp
+    src/storage/database_file.cpp
+    src/storage/page.cpp
+    src/core/error.cpp
+)
+
 foreach(target
     orba
     orba_result_test
     orba_config_test
     orba_engine_test
     orba_page_test
+    orba_database_file_test
 )
     target_include_directories(${target} PRIVATE
         ${PROJECT_SOURCE_DIR}/include
@@ -65,3 +74,4 @@ add_test(NAME ResultTest COMMAND orba_result_test)
 add_test(NAME ConfigTest COMMAND orba_config_test)
 add_test(NAME EngineTest COMMAND orba_engine_test)
 add_test(NAME PageTest COMMAND orba_page_test)
+add_test(NAME DatabaseFileTest COMMAND orba_database_file_test)
