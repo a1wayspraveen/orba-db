@@ -12,6 +12,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(orba
     src/main.cpp
+    src/core/error.cpp
 )
 
 target_include_directories(orba PRIVATE
