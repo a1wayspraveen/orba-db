@@ -13,6 +13,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(orba
     src/main.cpp
     src/core/error.cpp
+    src/core/config.cpp
 )
 
 target_include_directories(orba PRIVATE
@@ -28,17 +29,23 @@ target_include_directories(orba_result_test PRIVATE
     ${PROJECT_SOURCE_DIR}/include
 )
 
+add_executable(orba_config_test
+    tests/core/config_test.cpp
+    src/core/config.cpp
+    src/core/error.cpp
+)
+
+target_include_directories(orba_config_test PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
 if(MSVC)
-    target_compile_options(orba PRIVATE /W4 /WX)
-    target_compile_options(orba_result_test PRIVATE /W4 /WX)
+    add_compile_options(/W4 /WX)
 else()
-    target_compile_options(orba PRIVATE -Wall -Wextra -Wpedantic)
-    target_compile_options(orba_result_test PRIVATE -Wall -Wextra -Wpedantic)
+    add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
 enable_testing()
 
-add_test(
-    NAME ResultTest
-    COMMAND orba_result_test
-)
+add_test(NAME ResultTest COMMAND orba_result_test)
+add_test(NAME ConfigTest COMMAND orba_config_test)
