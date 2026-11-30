@@ -19,8 +19,26 @@ target_include_directories(orba PRIVATE
     ${PROJECT_SOURCE_DIR}/include
 )
 
+add_executable(orba_result_test
+    tests/core/result_test.cpp
+    src/core/error.cpp
+)
+
+target_include_directories(orba_result_test PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
 if(MSVC)
     target_compile_options(orba PRIVATE /W4 /WX)
+    target_compile_options(orba_result_test PRIVATE /W4 /WX)
 else()
     target_compile_options(orba PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(orba_result_test PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+enable_testing()
+
+add_test(
+    NAME ResultTest
+    COMMAND orba_result_test
+)
