@@ -3,6 +3,7 @@
 #include "orba/core/error.hpp"
 #include "orba/core/result.hpp"
 #include "orba/storage/database_file.hpp"
+#include "orba/storage/database_header.hpp"
 #include "orba/storage/page.hpp"
 
 #include <cstdint>
@@ -33,6 +34,7 @@ public:
 
 private:
     DatabaseFile database_file_;
+    DatabaseHeader header_;
 };
 
 }

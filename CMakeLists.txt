@@ -17,6 +17,7 @@ add_executable(orba
     src/core/engine.cpp
     src/storage/page.cpp
     src/storage/database_file.cpp
+    src/storage/database_header.cpp
     src/storage/storage_manager.cpp
 )
 
@@ -53,6 +54,7 @@ add_executable(orba_database_file_test
 add_executable(orba_storage_manager_test
     tests/storage/storage_manager_test.cpp
     src/storage/storage_manager.cpp
+    src/storage/database_header.cpp
     src/storage/database_file.cpp
     src/storage/page.cpp
     src/core/error.cpp
